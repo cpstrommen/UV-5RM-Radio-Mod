@@ -133,6 +133,30 @@ The receive-only bring-up build cannot transmit even with TXINH off.
 list in this repo is for Clark County, Nevada, so check that it suits your area. Your radio should
 keep whatever channels it already had.
 
+To populate only the **Band → FRS / GMRS** menus, connect the radio at its normal
+screen and run this from `UV-5RM Custom Firmware` with Python and `pyserial`:
+
+```sh
+python3 source-changes/install_frs_gmrs.py /dev/cu.usbserial-10 --backup backup/frs-gmrs
+```
+
+Use your cable's serial port and a fresh backup directory. The menus read
+fixed memory slots. New presets cover the 22 shared channels (305–326), eight
+GMRS repeater outputs (327–334), and eight input monitors (335–342). The
+installer programs new presets as receive-only, refuses conflicting memories,
+backs up the existing channel table, and verifies the full table after writing.
+It works with the current custom firmware through CPS. No firmware flash is
+needed. [FRS channel plan](https://www.ecfr.gov/current/title-47/chapter-I/subchapter-D/part-95/subpart-B/section-95.563) ·
+[GMRS channel plan](https://www.ecfr.gov/current/title-47/chapter-I/subchapter-D/part-95/subpart-E/section-95.1763)
+
+For fully contained shielded bench testing, the explicit
+`--shielded-bench-mid` option backs up settings and the VFO record, enables
+TX on the new presets, selects the calibrated **Mid** power setting on the
+transmit-capable memories and both saved VFOs, and turns TXINH off. Existing
+receive-only memories and the band-lock setting retain their restrictions.
+The selected power level is a calibration-table choice. Measure actual output
+on the bench. Restore TXINH after testing. [Shielded testing rule](https://www.ecfr.gov/current/title-47/chapter-I/subchapter-A/part-5/subpart-B/section-5.54)
+
 To choose which channels get scanned, open `UV-5RM_Scan_Builder.html`, tick the ones you want, and
 load the CSV it saves into the uploader.
 

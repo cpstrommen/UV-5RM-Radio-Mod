@@ -26,6 +26,7 @@ pub(crate) const MODES: [ChanMode; 13] = [
     ChanMode { name: "RAILROAD", short: "RAIL", ranges: &[(158, 167)] },
     ChanMode { name: "AIR TRAFFIC", short: "AIR", ranges: &[(168, 233)] },
     ChanMode { name: "REPEATERS", short: "RPT", ranges: &[(234, 304), (327, 344)] },
+    // The host installer (source-changes/install_frs_gmrs.py) fills these slots.
     ChanMode { name: "FRS", short: "FRS", ranges: &[(305, 326)] },
     ChanMode { name: "GMRS", short: "GMRS", ranges: &[(305, 344)] },
     ChanMode { name: "MURS", short: "MURS", ranges: &[(345, 349)] },
